@@ -17,7 +17,7 @@
 #include <math.h>
 #include <float.h>
 #include <stdlib.h>
-
+#include <time.h>
 // model a function with desmos for example to "see" roots
 // 
 // https://www.desmos.com/calculator
@@ -35,7 +35,7 @@ double f(double x)
     //return((x*x)+2.0*x+1.0);
 
     // FUNCTION #2
-    //return (-(x*x*x) + 9.7*(x*x) -1.3*x -105.7);
+    return (-(x*x*x) + 9.7*(x*x) -1.3*x -105.7);
 
     // FUNCTION #3
     //return x*log10(x) - 1.2;
@@ -51,7 +51,7 @@ double f(double x)
     //return cos(x);
 
     // FUNCTION #7
-    return sin(x);
+    //return sin(x);
 }
 
 // model the derivative of that function using calculus and check your answer
@@ -70,7 +70,7 @@ double df (double x)
 
     // FUNCTION #2 Slope
     // As can be seen with Desmos, this example equation has roots near: -2.851, 4.758, and 7.792
-    //return (-3.0*(x*x) + 19.4*(x) -1.3);
+    return (-3.0*(x*x) + 19.4*(x) -1.3);
 
     // FUNCTION #3 Slope
     //return log10(x) + 0.43429;
@@ -86,7 +86,7 @@ double df (double x)
     //return -sin(x);
 
     // FUNCTION #7 Slope
-    return cos(x);
+    //return cos(x);
 
     // BAD SLOPES - can cause divergence and failure of Newton method
     //
@@ -100,19 +100,27 @@ double df (double x)
 
 }
 
-int main(void)
+int main(int argc, char *argv[])
 {
     int itr, maxitr, nudge;
     double h, x0, x1, allerr, x0sav;
 
-    printf("\nEnter x0, allowed error and maximum iterations\n");
-    scanf("%lf %lf %d", &x0, &allerr, &maxitr);
+    if (argc != 4)
+    {
+        printf("Usage: %s <x0> <allowed error> <max iterations>\n", argv[0]);
+        exit(-1);
+    }
 
+    x0 = atof(argv[1]);
+    allerr = atof(argv[2]);
+    maxitr = atoi(argv[3]);
     // GUESS ADJUSTMENT LOGIC - suggested by fall 2022 class
     //
     // Check for ZERO slope at guess - this will cause NR to diverge!
     //
     // A new and better guess will be required
+    
+
     if(fabs(df(x0)) < allerr)
     {
         printf("Slope of function at guess is %lf, which is too close to zero\n", df(x0));
@@ -145,6 +153,11 @@ int main(void)
     x0sav = x0;
     printf("x0=%lf, err=%lf, max iter=%d\n", x0, allerr, maxitr);
 
+    double fstart, fnow;
+    struct timespec start, now;
+    clock_gettime(CLOCK_MONOTONIC, &start);
+    fstart = (double)start.tv_sec  + (double)start.tv_nsec / 1000000000.0;
+
     for (itr=1; itr<=maxitr; itr++)
     {
         // Taking the slope at current guess of x0, we look for a step, h, where f(x1)=0
@@ -166,7 +179,7 @@ int main(void)
         // Compute next guess based on x0 based on h = x0 - x1
         x1=x0-h;
 
-        printf(" At Iteration no. %3d, x = %9.6f, f[x1]=%15.14lf\n", itr, x1, f(x1));
+        //printf(" At Iteration no. %3d, x = %9.6f, f[x1]=%15.14lf\n", itr, x1, f(x1));
 
         // Error is simply the absolut difference between x0 and x1 and with convergence, x0 and x1 eventually
         // become the same within our tolerance and we quit.
@@ -178,6 +191,9 @@ int main(void)
         //
         if (fabs(f(x1)) < allerr)
         {
+            clock_gettime(CLOCK_MONOTONIC, &now);
+            fnow = (double)now.tv_sec  + (double)now.tv_nsec / 1000000000.0;
+            printf("newton completed in:%lf\n", fnow-fstart);
             printf("After %3d iterations, root = %20.15f\n", itr, x1);
             printf("CHECK: f[root]=%20.14lf, tolerance=%15.14lf, h=%15.14lf\n", f(x1), allerr, fabs(x0-x1));
 
@@ -188,6 +204,8 @@ int main(void)
         x0=x1;
 
     }
+
+
 
     // If we did not achieve our error tolerance before max iterations, indicate potential failure
     printf("x0=%lf, err=%lf, max iter=%d\n", x0sav, allerr, maxitr);

@@ -18,15 +18,18 @@
 // The double false position is the fastest converging and most reliable.
 //
 #include<stdio.h>
+#include<stdlib.h>
 #include<math.h>
-
+#include<time.h>
 double f(double x)
 {
     //return cos(x) - x*exp(x);
 
     // As can be seen with Desmos, this example equation has roots near: -2.851, 4.758, and 7.792
-    return (-(x*x*x) + 9.7*(x*x) -1.3*x -105.7);
+    //return (-(x*x*x) + 9.7*(x*x) -1.3*x -105.7);
+    //return (-1.5 * x) + 2.5 + sin(x*x);
     //return cos(x*x);
+    return cos(x*x) - ((-1.5 * x) + 2.5 + sin(x*x));
 }
 
 void regula (double *x, double x0, double x1, double fx0, double fx1, int *itr)
@@ -52,21 +55,31 @@ void regula (double *x, double x0, double x1, double fx0, double fx1, int *itr)
 
     ++(*itr);
 
-    printf("Iteration no. %3d X = %7.5f \n", *itr, *x);
+    //printf("Iteration no. %3d X = %7.5f \n", *itr, *x);
 }
 
 
-int main(void)
+int main(int argc, char * argv[])
 {
     int itr = 0, maxmitr;
     double x0,x1,x2,x3,allerr;
 
-    printf("\nEnter the values of x0, x1, allowed error and maximum iterations:\n");
-    scanf("%lf %lf %lf %d", &x0, &x1, &allerr, &maxmitr);
-
+    if (argc != 5)
+    {
+        printf("Usage: %s <x0> <x1> <allowed error> <max iterations>\n", argv[0]);
+        exit(-1);
+    }
+    x0 = atof(argv[1]);
+    x1 = atof(argv[2]);
+    allerr = atof(argv[3]);
+    maxmitr = atoi(argv[4]);
     printf("x0=%lf, x1=%lf, err=%lf, iter=%d\n", x0, x1, allerr, maxmitr);
 
 
+    double fstart, fnow;
+    struct timespec start, now;
+    clock_gettime(CLOCK_MONOTONIC, &start);
+    fstart = (double)start.tv_sec  + (double)start.tv_nsec / 1000000000.0;
     // Get the first value for the intersection of the SECANT on the interval
     regula (&x2, x0, x1, f(x0), f(x1), &itr);
 
@@ -88,8 +101,11 @@ int main(void)
         regula (&x3, x0, x1, f(x0), f(x1), &itr);
 
 
-        if (fabs(x3-x2) < allerr)
+        if (fabs(f(x3)) < allerr)
         {
+            clock_gettime(CLOCK_MONOTONIC, &now);
+            fnow = (double)now.tv_sec  + (double)now.tv_nsec / 1000000000.0;
+            printf("falsi completed in:%lf\n", fnow-fstart);
             printf("After %d iterations, root = %20.15lf\n", itr, x3);
             return 0;
         }
@@ -98,6 +114,8 @@ int main(void)
         x2=x3;
     }
     while (itr<maxmitr);
+
+
 
     printf("Solution does not converge or iterations not sufficient:\n");
     return 1;
