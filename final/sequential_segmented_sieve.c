@@ -5,15 +5,9 @@
 #include <string.h>
 #include <stdint.h>
 
-<<<<<<< HEAD
-//allows for all semiprimes up to 64 bits
-// testing 18446743979220271189
-#ifdef GIANT
-=======
 
 
 //counts all primes from 0 - 2^32 Billion and factors any semi-prime <= 2^64
->>>>>>> 31a3e914d5dc0ef1a64dcd04c423fe54b7827774
 #define MAX (4294967296ULL)
 
 // Set your CPU's L1 data cache size (in bytes) here
@@ -181,52 +175,7 @@ int main(int argc, char *argv[])
 
     if(sd.found)
     {
-<<<<<<< HEAD
-        perror("malloc");
-        printf("insufficient memory for prime sieve up to %lld\n", MAX);
-        exit(-1);
-    }
-    else
-    {
-        printf("Sufficient memory for prime sieve up to %lld using %llu Mbytes at address=%p\n", 
-               MAX, ((MAX/(CODE_LENGTH))+1)/(1024*1024), isprime);
-    }
-
-    memset(isprime, 0, (size_t)(MAX/CODE_LENGTH)+1);
-    segmented_sieve((int64_t) MAX);
-
-    //print the first prime found in range while iterating backwards
-    for (unsigned long long i = MAX; i >= 2; i--)
-    {
-        if (chk_isprime(i))
-        {
-            printf("largest prime: %llu\n",i);
-            break;
-        }
-    }
-
-     for(i = 2; i<SP_range; i++)
-    {
-        //if factor is found skip work
-        if(found) continue;
-
-        //if i is both prime and has no remainder when dividing the semi prime 
-        if(chk_isprime(i) && SP % i == 0)
-        {
-            //set flag
-            found = 1;
-            //current i is p1 and p2 is the number when you divide semiprime with other factor
-            p1 = i;
-            p2 = SP/p1;
-        }
-    }
-
-    if(found)
-    {
-        printf("%llu: factored into %llu, %llu\n",SP,p1,p2);
-=======
         printf("%llu: factored into %llu, %llu\n", SP, sd.p1, sd.p2);
->>>>>>> 31a3e914d5dc0ef1a64dcd04c423fe54b7827774
     }
     else
     {
