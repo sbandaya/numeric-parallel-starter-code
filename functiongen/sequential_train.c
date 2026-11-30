@@ -16,10 +16,10 @@
 // knowledge of the profile function as a linear, polynomial, or transcendental function or combination there-of, and
 // this may not be known.
 
-#define DefaultProfile LinProfile
+#define DefaultProfile LinearProfile
 #include "ex6lin.h"
 #undef DefaultProfile
-#define DefaultProfile NonLinProfile
+#define DefaultProfile NonlinearProfile
 #include "ex6nonlin.h"
 #undef DefaultProfile
 
@@ -31,39 +31,44 @@ double faccel(double* profile, double time);
 int main()
 {
     double time, dt=0.0001; 
-    int tsize = (int)(sizeof(LinProfile) / sizeof(double));
+    int tsize = (int)(sizeof(LinearProfile) / sizeof(double));
     unsigned long integration_steps=(unsigned long) ((double)(tsize-1) / dt + 0.5);
     unsigned long istep=0;
     struct timespec start, end;
     double fstart, fend, tseq;
-    double VelLin=0.0, VelNon=0.0, PosLin=0.0, PosNon=0.0, Fprev=0.0, F;
-    double t_cross=-1.0, pos_cross=0.0, vlin_cross=0.0, vnon_cross=0.0;
+    double velLinear=0.0, velNonlinear=0.0, posLinear=0.0, posNonlinear=0.0, prevGap=0.0, gap = 0, sign_changed = 1;
+    double timeLinedup=-1.0, posLinedup=0.0, velLinearLinedup=0.0, velNonlinearLinedup=0.0;
 
-    // **** SEQUENTIAL: integrate both trains together and search F(t) = PosLin(t) - PosNon(t)
-    //
-    // The trains line up where F changes sign. The exact time inside that step is found by
-    // linear interpolation of F between the previous step and this one.
-    //
     clock_gettime(CLOCK_MONOTONIC, &start);
 
     for(istep=1; istep < integration_steps; istep++)
     {
         time = (double)istep * dt;
 
-        VelLin = VelLin + (faccel(LinProfile, time) * dt);
-        VelNon = VelNon + (faccel(NonLinProfile, time) * dt);
-        PosLin = PosLin + (VelLin * dt);
-        PosNon = PosNon + (VelNon * dt);
+        //calculate the velocity and positon of each train 
+        velLinear = velLinear + (faccel(LinearProfile, time) * dt);
+        velNonlinear = velNonlinear + (faccel(NonlinearProfile, time) * dt);
+        posLinear = posLinear + (velLinear * dt);
+        posNonlinear = posNonlinear + (velNonlinear * dt);
 
-        F = PosLin - PosNon;
-        if(time >= 600.0 && time <= 800.0 && ((Fprev < 0.0) != (F < 0.0)))
+        //distance between two trains
+        gap = posLinear - posNonlinear; 
+
+        //when sign_changed becomes negative we know that the trains have crossed and a root was found
+        sign_changed = prevGap * gap;
+
+        //time where trains are lined up is between 600-800 given in exercise
+        if(time >= 600.0 && time <= 800.0 && sign_changed < 0.0)
         {
-            t_cross = time;
-            pos_cross = PosLin;
-            vlin_cross = VelLin;
-            vnon_cross = VelNon;
+            //record the time, position, and velocity of the trains when they cross
+            timeLinedup = time;
+            posLinedup = posLinear;
+            velLinearLinedup = velLinear;
+            velNonlinearLinedup = velNonlinear;
         }
-        Fprev = F;
+
+        //prevGap will be compared with next gap to detect sign change
+        prevGap = gap;
     }
 
     clock_gettime(CLOCK_MONOTONIC, &end);
@@ -71,9 +76,9 @@ int main()
     fend=end.tv_sec + (end.tv_nsec / 1000000000.0);
     tseq = fend - fstart;
 
-    printf("\nSEQUENTIAL in %lf seconds\n", tseq);
-    printf("  final: linear pos = %lf, vel = %lf;  non-linear pos = %lf, vel = %lf\n", PosLin, VelLin, PosNon, VelNon);
-    printf("  line-up at t = %.6lf s, position = %.6lf m, vel linear = %.6lf m/s, vel non-linear = %.6lf m/s\n", t_cross, pos_cross, vlin_cross, vnon_cross);
+    printf("\nDone in %lf seconds\n", tseq);
+    printf("linear train pos = %lf, linear train vel = %lf;  non-linear train pos = %lf, non-linear vel = %lf\n", posLinear, velLinear, posNonlinear, velNonlinear);
+    printf("lined up at %.6lf s, lined up at pos = %.6lf m, lined up linear train vel = %.6lf, lined up non-linear train vel = %.6lf\n", timeLinedup, posLinedup, velLinearLinedup, velNonlinearLinedup);
     return 0;
 }
 
@@ -83,7 +88,7 @@ int main()
 //
 double table_accel(double *profile, int timeidx)
 {
-    long unsigned int tsize = sizeof(LinProfile) / sizeof(double);
+    long unsigned int tsize = sizeof(LinearProfile) / sizeof(double);
 
     // Check array bounds for look-up table
     if(timeidx >= tsize)
