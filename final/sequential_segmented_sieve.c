@@ -17,6 +17,7 @@
 #define GIANT
 
 //allows for all semiprimes up to 64 bits
+// testing 18446743979220271189
 #ifdef GIANT
 #define MAX (4294967296ULL)
 #else
@@ -202,9 +203,6 @@ int main(int argc, char *argv[])
 
     memset(isprime, 0, (size_t)(MAX/CODE_LENGTH)+1);
     segmented_sieve((int64_t) MAX);
-
-
-    printf("\nNumber of primes [0..%llu]=%u\n\n", MAX, cnt);
 
     //print the first prime found in range while iterating backwards
     for (unsigned long long i = MAX; i >= 2; i--)
