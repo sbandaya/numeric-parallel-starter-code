@@ -36,52 +36,96 @@ int main()
     double time, dt=0.0001; 
     int tsize = (int)(sizeof(LinearProfile) / sizeof(double));
     unsigned long integration_steps=(unsigned long) ((double)(tsize-1) / dt + 0.5);
-    unsigned long istep=0;
-    struct timespec start, end;
-    double fstart, fend, tseq;
-    double velLinear=0.0, velNonlinear=0.0, posLinear=0.0, posNonlinear=0.0, prevGap=0.0, gap = 0, sign_changed = 1;
+  
+    unsigned long istep=0, train=0;
+    struct timespec t_start, t_end;
+    double fstart, fend, tpar;
+    double velLinear=0.0, velNonlinear=0.0, posLinear=0.0, posNonlinear=0.0;
     double timeLinedup=-1.0, posLinedup=0.0, velLinearLinedup=0.0, velNonlinearLinedup=0.0;
 
-    clock_gettime(CLOCK_MONOTONIC, &start);
+    //range for storing velocity and position for range 600-800 with according stepsize
+    unsigned long start = (unsigned long)(600.0 / dt + 0.5) - 1;   
+    unsigned long end   = (unsigned long)(800.0 / dt + 0.5) + 1; 
+    unsigned long steps = end - start;  
 
-    for(istep=1; istep < integration_steps; istep++)
+    //allocate memory to hold velocity and position for each train 
+    double *VelLinear    = malloc(steps * sizeof(double));
+    double *VelNonlinear = malloc(steps * sizeof(double));
+    double *PosLinear    = malloc(steps * sizeof(double));
+    double *PosNonlinear = malloc(steps * sizeof(double));
+
+    clock_gettime(CLOCK_MONOTONIC, &t_start);
+
+//split integration of each train into seperate threads
+#pragma omp parallel for num_threads(NUM_THREADS) private(istep,time)
+    for(train = 0; train < 2; train++)
     {
-        time = (double)istep * dt;
+        double vel = 0.0, pos = 0.0;
 
-        //calculate the velocity and positon of each train 
-        velLinear = velLinear + (faccel(LinearProfile, time) * dt);
-        velNonlinear = velNonlinear + (faccel(NonlinearProfile, time) * dt);
-        posLinear = posLinear + (velLinear * dt);
-        posNonlinear = posNonlinear + (velNonlinear * dt);
-
-        //distance between two trains
-        gap = posLinear - posNonlinear; 
-
-        //when sign_changed becomes negative we know that the trains have crossed and a root was found
-        sign_changed = prevGap * gap;
-
-        //time where trains are lined up is between 600-800 given in exercise
-        if(time >= 600.0 && time <= 800.0 && sign_changed < 0.0)
+        if(train == 0) 
         {
-            //record the time, position, and velocity of the trains when they cross
-            timeLinedup = time;
-            posLinedup = posLinear;
-            velLinearLinedup = velLinear;
-            velNonlinearLinedup = velNonlinear;
+            for(istep = 1; istep < integration_steps; istep++)
+            {
+                time = (double)istep * dt;
+                vel = vel + (faccel(LinearProfile, time) * dt);
+                pos = pos + (vel * dt);
+                //only store values within range of lineup
+                if(istep >= start && istep < end)
+                {
+                    VelLinear[istep - start] = vel;
+                    PosLinear[istep - start] = pos;
+                }
+            }
+            velLinear = vel;
+            posLinear = pos;
         }
-
-        //prevGap will be compared with next gap to detect sign change
-        prevGap = gap;
+        else            
+        {
+            for(istep = 1; istep < integration_steps; istep++)
+            {
+                time = (double)istep * dt;
+                vel = vel + (faccel(NonlinearProfile, time) * dt);
+                pos = pos + (vel * dt);
+                //only store values within range of lineup
+                if(istep >= start && istep < end)
+                {
+                    VelNonlinear[istep - start] = vel;
+                    PosNonlinear[istep - start] = pos;
+                }
+            }
+            velNonlinear = vel;
+            posNonlinear = pos;
+        }
     }
 
-    clock_gettime(CLOCK_MONOTONIC, &end);
-    fstart=start.tv_sec + (start.tv_nsec / 1000000000.0);
-    fend=end.tv_sec + (end.tv_nsec / 1000000000.0);
-    tseq = fend - fstart;
+    //find lined up train values
+    for(istep = start + 1; istep < end; istep++)
+    {
+        unsigned long i = istep - start;   
+        time = (double)istep * dt;
+        //multiply the gap of the trains until negative indicating lineup
+        if((PosLinear[i-1] - PosNonlinear[i-1]) * (PosLinear[i] - PosNonlinear[i]) < 0.0)
+        {
+            timeLinedup = time;
+            posLinedup = PosLinear[i];
+            velLinearLinedup = VelLinear[i];
+            velNonlinearLinedup = VelNonlinear[i];
+        }
+    }
 
-    printf("\nDone in %lf seconds\n", tseq);
+    clock_gettime(CLOCK_MONOTONIC, &t_end);
+    fstart=t_start.tv_sec + (t_start.tv_nsec / 1000000000.0);
+    fend=t_end.tv_sec + (t_end.tv_nsec / 1000000000.0);
+    tpar = fend - fstart;
+
+    printf("\nDone in %lf seconds\n", tpar);
     printf("linear train pos = %lf, linear train vel = %lf;  non-linear train pos = %lf, non-linear vel = %lf\n", posLinear, velLinear, posNonlinear, velNonlinear);
     printf("lined up at %.6lf s, lined up at pos = %.6lf m, lined up linear train vel = %.6lf, lined up non-linear train vel = %.6lf\n", timeLinedup, posLinedup, velLinearLinedup, velNonlinearLinedup);
+    
+    free(VelLinear);
+    free(VelNonlinear);
+    free(PosLinear);
+    free(PosNonlinear);
     return 0;
 }
 
