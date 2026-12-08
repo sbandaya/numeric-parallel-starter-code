@@ -5,8 +5,6 @@
 #include <string.h>
 #include <stdint.h>
 
-
-
 //counts all primes from 0 - 2^32 Billion and factors any semi-prime <= 2^64
 #define MAX (4294967296ULL)
 
