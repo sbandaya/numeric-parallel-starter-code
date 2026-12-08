@@ -1,35 +1,40 @@
-INCLUDE_DIRS = 
-LIB_DIRS = 
-CC=gcc
+INCLUDE_DIRS =
+LIB_DIRS     =
 
-CDEFS=
-CFLAGS= -O3 -g -fopenmp $(INCLUDE_DIRS) $(CDEFS)
+CC     = gcc
+MPICC  = mpicc
 
-LIBS= -lm
+CDEFS  =
+CFLAGS = -O3 -g -fopenmp $(INCLUDE_DIRS) $(CDEFS)
 
-HFILES= 
-CFILES= parallel_segmented_sieve.c sequential_segmented_sieve.c
+LIBS   = -lm
 
-SRCS= ${HFILES} ${CFILES}
-OBJS= ${CFILES:.c=.o}
+HFILES =
+CFILES = parallel_segmented_sieve.c sequential_segmented_sieve.c
 
-all:	parallel_segmented_sieve sequential_segmented_sieve
+SRCS = ${HFILES} ${CFILES}
+OBJS = ${CFILES:.c=.o}
+
+all: parallel_segmented_sieve sequential_segmented_sieve
 
 clean:
 	-rm -f *.o *.d
 	-rm -f parallel_segmented_sieve sequential_segmented_sieve
 
+# ---- Parallel (MPI + OpenMP) ----
 parallel_segmented_sieve: parallel_segmented_sieve.o
-	$(CC) $(LDFLAGS) $(CFLAGS) -o $@ $@.o $(LIB_DIRS) $(LIBS)
+	$(MPICC) $(LDFLAGS) $(CFLAGS) -o $@ $^ $(LIB_DIRS) $(LIBS)
 
+parallel_segmented_sieve.o: parallel_segmented_sieve.c $(HFILES)
+	$(MPICC) $(CFLAGS) -c $< -o $@
+
+# ---- Sequential (OpenMP only, or plain C) ----
 sequential_segmented_sieve: sequential_segmented_sieve.o
-	$(CC) $(LDFLAGS) $(CFLAGS) -o $@ $@.o $(LIB_DIRS) $(LIBS)
-
+	$(CC) $(LDFLAGS) $(CFLAGS) -o $@ $^ $(LIB_DIRS) $(LIBS)
 
 depend:
 
 .c.o:
 	$(CC) $(CFLAGS) -c $<
 
-.cpp.o:
-	$(CPP) $(CPPFLAGS) -c $<
+.PHONY: all clean depend
