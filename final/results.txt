@@ -1,238 +1,135 @@
-=== Run 1, 1 processes ===
-max uint = 4294967295
-max long long = 18446744073709551615
-processes: 1, threads per process: 2
-Sieve completed in:10.916861
-
-Number of primes [0..4294967296]=203280221
-
-largest prime: 4294967291
-18446744030759878681: factored into 4294967291, 4294967291
 === Run 1, 2 processes ===
+[o251-25:188609] Rank 1 bound to package[0][core:L0-1]
+[o251-24:189429] Rank 0 bound to package[0][core:L0-1]
 max uint = 4294967295
 max long long = 18446744073709551615
-processes: 2, threads per process: 2
-Sieve completed in:5.943097
-
-Number of primes [0..4294967296]=203280221
-
-largest prime: 4294967291
-18446744030759878681: factored into 4294967291, 4294967291
-=== Run 1, 3 processes ===
-max uint = 4294967295
-max long long = 18446744073709551615
-processes: 3, threads per process: 2
-Sieve completed in:3.922926
+processes: 2, threads per process: 1
+Sieve completed in:6.884112
 
 Number of primes [0..4294967296]=203280221
 
 largest prime: 4294967291
 18446744030759878681: factored into 4294967291, 4294967291
 === Run 1, 4 processes ===
+[o251-27:201658] plm:ssh: Warning: setpgid(201665,201665) failed in parent with errno=Permission denied(13)
+[o251-27:201658] Rank 3 bound to package[0][core:L0-1]
+[o251-24:189487] Rank 0 bound to package[0][core:L0-1]
+[o251-25:188664] Rank 1 bound to package[0][core:L0-1]
+[o251-26:195647] Rank 2 bound to package[0][core:L0-1]
 max uint = 4294967295
 max long long = 18446744073709551615
-processes: 4, threads per process: 2
-Sieve completed in:2.986337
-
-Number of primes [0..4294967296]=203280221
-
-largest prime: 4294967291
-18446744030759878681: factored into 4294967291, 4294967291
-=== Run 1, 5 processes ===
-max uint = 4294967295
-max long long = 18446744073709551615
-processes: 5, threads per process: 2
-Sieve completed in:2.372044
-
-Number of primes [0..4294967296]=203280221
-
-largest prime: 4294967291
-18446744030759878681: factored into 4294967291, 4294967291
-=== Run 1, 6 processes ===
-max uint = 4294967295
-max long long = 18446744073709551615
-processes: 6, threads per process: 2
-Sieve completed in:1.997101
-
-Number of primes [0..4294967296]=203280221
-
-largest prime: 4294967291
-18446744030759878681: factored into 4294967291, 4294967291
-=== Run 1, 7 processes ===
-max uint = 4294967295
-max long long = 18446744073709551615
-processes: 7, threads per process: 2
-Sieve completed in:1.726811
+processes: 4, threads per process: 1
+Sieve completed in:3.476704
 
 Number of primes [0..4294967296]=203280221
 
 largest prime: 4294967291
 18446744030759878681: factored into 4294967291, 4294967291
 === Run 1, 8 processes ===
+[o251-27:201673] plm:ssh: Warning: setpgid(201681,201681) failed in parent with errno=Permission denied(13)
+[o251-27:201673] Rank 3 bound to package[0][core:L0-1]
+[o251-24:189541] Rank 0 bound to package[0][core:L0-1]
+[o251-26:195700] Rank 2 bound to package[0][core:L0-1]
+[o251-31:1197492] Rank 7 bound to package[0][core:L0-1]
+[o251-28:196596] Rank 4 bound to package[0][core:L0-1]
+[o251-30:208157] Rank 6 bound to package[0][core:L0-1]
+[o251-25:188717] Rank 1 bound to package[0][core:L0-1]
+[o251-29:207598] Rank 5 bound to package[0][core:L0-1]
 max uint = 4294967295
 max long long = 18446744073709551615
-processes: 8, threads per process: 2
-Sieve completed in:1.495502
-
-Number of primes [0..4294967296]=203280221
-
-largest prime: 4294967291
-18446744030759878681: factored into 4294967291, 4294967291
-=== Run 2, 1 processes ===
-max uint = 4294967295
-max long long = 18446744073709551615
-processes: 1, threads per process: 2
-Sieve completed in:10.835947
+processes: 8, threads per process: 1
+Sieve completed in:1.754454
 
 Number of primes [0..4294967296]=203280221
 
 largest prime: 4294967291
 18446744030759878681: factored into 4294967291, 4294967291
 === Run 2, 2 processes ===
+[o251-24:189594] Rank 0 bound to package[0][core:L0-1]
+[o251-25:188770] Rank 1 bound to package[0][core:L0-1]
 max uint = 4294967295
 max long long = 18446744073709551615
-processes: 2, threads per process: 2
-Sieve completed in:5.927941
-
-Number of primes [0..4294967296]=203280221
-
-largest prime: 4294967291
-18446744030759878681: factored into 4294967291, 4294967291
-=== Run 2, 3 processes ===
-max uint = 4294967295
-max long long = 18446744073709551615
-processes: 3, threads per process: 2
-Sieve completed in:3.935360
+processes: 2, threads per process: 1
+Sieve completed in:6.889437
 
 Number of primes [0..4294967296]=203280221
 
 largest prime: 4294967291
 18446744030759878681: factored into 4294967291, 4294967291
 === Run 2, 4 processes ===
+[o251-27:201697] plm:ssh: Warning: setpgid(201706,201706) failed in parent with errno=Permission denied(13)
+[o251-27:201697] Rank 3 bound to package[0][core:L0-1]
+[o251-25:188823] Rank 1 bound to package[0][core:L0-1]
+[o251-26:195806] Rank 2 bound to package[0][core:L0-1]
+[o251-24:189648] Rank 0 bound to package[0][core:L0-1]
 max uint = 4294967295
 max long long = 18446744073709551615
-processes: 4, threads per process: 2
-Sieve completed in:2.985506
-
-Number of primes [0..4294967296]=203280221
-
-largest prime: 4294967291
-18446744030759878681: factored into 4294967291, 4294967291
-=== Run 2, 5 processes ===
-max uint = 4294967295
-max long long = 18446744073709551615
-processes: 5, threads per process: 2
-Sieve completed in:2.387337
-
-Number of primes [0..4294967296]=203280221
-
-largest prime: 4294967291
-18446744030759878681: factored into 4294967291, 4294967291
-=== Run 2, 6 processes ===
-max uint = 4294967295
-max long long = 18446744073709551615
-processes: 6, threads per process: 2
-Sieve completed in:2.000309
-
-Number of primes [0..4294967296]=203280221
-
-largest prime: 4294967291
-18446744030759878681: factored into 4294967291, 4294967291
-=== Run 2, 7 processes ===
-max uint = 4294967295
-max long long = 18446744073709551615
-processes: 7, threads per process: 2
-Sieve completed in:1.738354
+processes: 4, threads per process: 1
+Sieve completed in:3.473178
 
 Number of primes [0..4294967296]=203280221
 
 largest prime: 4294967291
 18446744030759878681: factored into 4294967291, 4294967291
 === Run 2, 8 processes ===
+[o251-27:201712] plm:ssh: Warning: setpgid(201721,201721) failed in parent with errno=Permission denied(13)
+[o251-27:201712] Rank 3 bound to package[0][core:L0-1]
+[o251-25:188876] Rank 1 bound to package[0][core:L0-1]
+[o251-24:189701] Rank 0 bound to package[0][core:L0-1]
+[o251-26:195859] Rank 2 bound to package[0][core:L0-1]
+[o251-31:1197667] Rank 7 bound to package[0][core:L0-1]
+[o251-30:208308] Rank 6 bound to package[0][core:L0-1]
+[o251-28:196750] Rank 4 bound to package[0][core:L0-1]
+[o251-29:207749] Rank 5 bound to package[0][core:L0-1]
 max uint = 4294967295
 max long long = 18446744073709551615
-processes: 8, threads per process: 2
-Sieve completed in:1.497326
-
-Number of primes [0..4294967296]=203280221
-
-largest prime: 4294967291
-18446744030759878681: factored into 4294967291, 4294967291
-=== Run 3, 1 processes ===
-max uint = 4294967295
-max long long = 18446744073709551615
-processes: 1, threads per process: 2
-Sieve completed in:10.892984
+processes: 8, threads per process: 1
+Sieve completed in:1.767727
 
 Number of primes [0..4294967296]=203280221
 
 largest prime: 4294967291
 18446744030759878681: factored into 4294967291, 4294967291
 === Run 3, 2 processes ===
+[o251-25:188929] Rank 1 bound to package[0][core:L0-1]
+[o251-24:189754] Rank 0 bound to package[0][core:L0-1]
 max uint = 4294967295
 max long long = 18446744073709551615
-processes: 2, threads per process: 2
-Sieve completed in:5.975486
-
-Number of primes [0..4294967296]=203280221
-
-largest prime: 4294967291
-18446744030759878681: factored into 4294967291, 4294967291
-=== Run 3, 3 processes ===
-max uint = 4294967295
-max long long = 18446744073709551615
-processes: 3, threads per process: 2
-Sieve completed in:3.931670
+processes: 2, threads per process: 1
+Sieve completed in:6.877843
 
 Number of primes [0..4294967296]=203280221
 
 largest prime: 4294967291
 18446744030759878681: factored into 4294967291, 4294967291
 === Run 3, 4 processes ===
+[o251-27:201737] plm:ssh: Warning: setpgid(201744,201744) failed in parent with errno=Permission denied(13)
+[o251-27:201737] Rank 3 bound to package[0][core:L0-1]
+[o251-25:188982] Rank 1 bound to package[0][core:L0-1]
+[o251-24:189807] Rank 0 bound to package[0][core:L0-1]
+[o251-26:195962] Rank 2 bound to package[0][core:L0-1]
 max uint = 4294967295
 max long long = 18446744073709551615
-processes: 4, threads per process: 2
-Sieve completed in:2.987263
-
-Number of primes [0..4294967296]=203280221
-
-largest prime: 4294967291
-18446744030759878681: factored into 4294967291, 4294967291
-=== Run 3, 5 processes ===
-max uint = 4294967295
-max long long = 18446744073709551615
-processes: 5, threads per process: 2
-Sieve completed in:2.374833
-
-Number of primes [0..4294967296]=203280221
-
-largest prime: 4294967291
-18446744030759878681: factored into 4294967291, 4294967291
-=== Run 3, 6 processes ===
-max uint = 4294967295
-max long long = 18446744073709551615
-processes: 6, threads per process: 2
-Sieve completed in:1.996677
-
-Number of primes [0..4294967296]=203280221
-
-largest prime: 4294967291
-18446744030759878681: factored into 4294967291, 4294967291
-=== Run 3, 7 processes ===
-max uint = 4294967295
-max long long = 18446744073709551615
-processes: 7, threads per process: 2
-Sieve completed in:1.744981
+processes: 4, threads per process: 1
+Sieve completed in:3.472850
 
 Number of primes [0..4294967296]=203280221
 
 largest prime: 4294967291
 18446744030759878681: factored into 4294967291, 4294967291
 === Run 3, 8 processes ===
+[o251-27:201751] Rank 3 bound to package[0][core:L0-1]
+[o251-24:189860] Rank 0 bound to package[0][core:L0-1]
+[o251-26:196015] Rank 2 bound to package[0][core:L0-1]
+[o251-31:1197832] Rank 7 bound to package[0][core:L0-1]
+[o251-25:189035] Rank 1 bound to package[0][core:L0-1]
+[o251-28:196904] Rank 4 bound to package[0][core:L0-1]
+[o251-30:208459] Rank 6 bound to package[0][core:L0-1]
+[o251-29:207904] Rank 5 bound to package[0][core:L0-1]
 max uint = 4294967295
 max long long = 18446744073709551615
-processes: 8, threads per process: 2
-Sieve completed in:1.499297
+processes: 8, threads per process: 1
+Sieve completed in:1.763702
 
 Number of primes [0..4294967296]=203280221
 

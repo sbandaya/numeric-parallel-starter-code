@@ -12,7 +12,7 @@
 #define MAX (4294967296ULL)
 
 //number of omp threads per mpi process
-#define NUM_THREADS 2
+#define NUM_THREADS 1
 
 // Set your CPU's L1 data cache size (in bytes) here
 const int64_t L1D_CACHE_SIZE = 32768;
